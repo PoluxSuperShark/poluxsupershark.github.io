@@ -1,181 +1,146 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090909">
-<meta name="description" content="POLUX — Ville, réseau ferroviaire et communauté Minecraft en 26.3.">
-<title>POLUX — Ville & Réseau</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="https://unpkg.com/lucide@latest"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/bundled/lenis.min.js"></script>
-<style>
-:root{--red:#ed1c24;--ink:#090909;--paper:#f1eee8;--muted:#9b9994;--line:rgba(255,255,255,.14)}
-*{box-sizing:border-box}html{scroll-behavior:auto}body{margin:0;background:var(--ink);color:var(--paper);font-family:'DM Sans',sans-serif;overflow-x:hidden}::selection{background:var(--red);color:#fff}
-.display{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;font-weight:900;letter-spacing:-.045em}.mono{font-family:'IBM Plex Mono',monospace}
-.noise{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
-.gridbg{background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:44px 44px}
-.navlink{font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#aaa;transition:.2s}.navlink:hover,.navlink.active{color:#fff}.navlink.active:after{content:'';display:block;height:2px;background:var(--red);margin-top:7px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 19px;font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;transition:.22s}.btn:hover{transform:translateY(-3px)}.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:#ff343b}.btn-outline{border:1px solid rgba(255,255,255,.3);color:#fff}.btn-outline:hover{border-color:var(--red);color:var(--red)}
-.section{display:none;min-height:75vh}.section.active{display:block}.section.active .enter{animation:enter .65s both}@keyframes enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.hero-photo{background:linear-gradient(90deg,rgba(5,5,5,.95),rgba(5,5,5,.68) 48%,rgba(5,5,5,.25)),linear-gradient(0deg,#090909 0%,transparent 40%),url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2200&q=85') center/cover}
-.city-photo{background:linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,.08)),url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1400&q=85') center/cover}
-.train-photo{background:linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,.08)),url('https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1400&q=85') center/cover}
-.card{border:1px solid var(--line);background:#111;transition:.25s}.card:hover{border-color:rgba(237,28,36,.7);transform:translateY(-4px)}
-.line-dot{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 15px var(--red)}
-.station-line{position:absolute;left:13px;top:18px;bottom:18px;width:3px;background:var(--red)}
-.station{position:relative;padding:13px 0 13px 42px;border-bottom:1px solid rgba(255,255,255,.09)}
-.station:before{content:'';position:absolute;left:7px;top:20px;width:15px;height:15px;background:#111;border:4px solid var(--red);border-radius:50%;z-index:1}
-.ticker{animation:tick 25s linear infinite}@keyframes tick{to{transform:translateX(-50%)}}
-.mobile-menu{display:none}.mobile-menu.open{display:flex}
-@media(max-width:760px){.desktop-nav{display:none}.mobile-menu{position:absolute;top:68px;left:0;right:0;background:#090909;border-bottom:1px solid var(--line);padding:22px;flex-direction:column;gap:22px}.hero-photo{background-position:58% center}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PoluxSuperShark — serveur Minecraft Java 1.17.1, une ville à explorer et une communauté à rejoindre.">
+  <meta name="theme-color" content="#071323">
+  <title>PoluxSuperShark — Minecraft Server</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
+<style>
+	 :root{--bg:#071323;--panel:#0b1c31;--panel2:#102944;--white:#eff7ff;--muted:#91a8c0;--blue:#56b9ff;--cyan:#58f0e4;--line:rgba(86,185,255,.2);--display:'Space Grotesk',sans-serif;--font:'DM Sans',sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;background:var(--bg);color:var(--white);font-family:var(--font);overflow-x:hidden}a{color:inherit;text-decoration:none}.glow{position:absolute;width:430px;height:430px;border-radius:50%;filter:blur(135px);opacity:.13;pointer-events:none}.glow-a{background:#168dff;top:70px;left:-260px}.glow-b{background:#00d7df;top:1150px;right:-300px}
+.header{height:82px;padding:0 6.5%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;background:rgba(7,19,35,.9);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07)}.brand{display:flex;align-items:center;gap:11px}.brand-icon{width:39px;height:39px;display:grid;place-items:center;border:1px solid var(--blue);color:var(--blue);font:700 20px var(--display);transform:skew(-7deg);box-shadow:0 0 18px rgba(86,185,255,.14)}.brand-icon span{color:var(--cyan);font-size:12px}.brand-title{font:700 12px var(--display);letter-spacing:1.8px}.brand-title>span{color:var(--blue)}.brand-title small{display:block;color:var(--muted);font:600 8px var(--font);letter-spacing:2.5px;margin-top:4px}.nav{display:flex;align-items:center;gap:28px;font-size:11px;font-weight:600;color:#b8c9da}.nav>a{transition:color .2s}.nav>a:hover,.nav>a.active{color:var(--blue)}.nav b{color:var(--cyan);font-size:12px}.nav .nav-button{padding:12px 15px;border:1px solid rgba(86,185,255,.55);color:var(--blue)}.nav-button span{margin-left:10px}.menu-toggle{display:none;background:none;border:0;padding:8px}.menu-toggle i{display:block;width:24px;height:2px;background:var(--blue);margin:5px}
+.hero{min-height:690px;padding:105px 6.5% 55px;display:flex;align-items:center;position:relative;overflow:hidden}.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(86,185,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(86,185,255,.04) 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(90deg,black,transparent 90%)}.hero-copy{position:relative;z-index:2;width:55%;max-width:680px}.eyebrow,.kicker{font-size:9px;font-weight:700;letter-spacing:2.5px;color:var(--blue)}.eyebrow{display:flex;align-items:center;gap:10px}.eyebrow span,.pulse{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}h1,h2{font-family:var(--display);letter-spacing:-2.8px}h1{font-size:clamp(55px,6.5vw,91px);line-height:1;margin:27px 0 24px}h1 em,h2 em{font-style:normal;color:var(--blue)}.hero-copy>p{max-width:470px;color:#a9bdd0;font-size:14px;line-height:1.85}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}.btn{display:inline-flex;align-items:center;gap:20px;padding:15px 18px;font-size:11px;font-weight:700;transition:.2s}.btn-main{background:var(--blue);color:#061526;box-shadow:0 0 25px rgba(86,185,255,.15)}.btn-main:hover{background:#8bd0ff;transform:translateY(-2px);box-shadow:0 0 30px rgba(86,185,255,.25)}.btn-outline{border:1px solid rgba(255,255,255,.2);color:#d9e8f6}.btn-outline:hover{border-color:var(--cyan);color:var(--cyan)}.quick-facts{display:flex;gap:34px;margin-top:61px;flex-wrap:wrap}.quick-facts div{display:flex;flex-direction:column;gap:6px}.quick-facts strong{font:600 13px var(--display)}.quick-facts small{font-size:8px;letter-spacing:1.5px;color:var(--muted)}
+.hero-visual{position:absolute;right:1%;top:12%;width:49%;height:78%;background:radial-gradient(ellipse at 55% 45%,rgba(20,111,173,.36),transparent 67%)}.visual-orb{position:absolute;width:220px;height:220px;border-radius:50%;border:1px solid rgba(86,185,255,.3);background:linear-gradient(140deg,rgba(86,185,255,.19),rgba(88,240,228,.02));right:19%;top:8%;box-shadow:0 0 85px rgba(86,185,255,.12)}.visual-tag{position:absolute;top:11%;left:8%;font:600 9px var(--display);letter-spacing:2px;color:var(--cyan)}.skyline{position:absolute;bottom:14%;left:2%;right:0;height:65%;display:flex;align-items:end;gap:9px;transform:perspective(600px) rotateY(-9deg)}.building{position:relative;display:block;background:linear-gradient(120deg,#163b5c,#0b2038);border:1px solid rgba(88,240,228,.27);box-shadow:inset 0 0 25px rgba(86,185,255,.08)}.building:before{content:"";position:absolute;inset:12px;background:repeating-linear-gradient(0deg,transparent 0 17px,rgba(86,185,255,.55) 18px 20px),repeating-linear-gradient(90deg,transparent 0 15px,rgba(88,240,228,.25) 16px 18px);opacity:.6}.b1{height:48%;width:18%}.b2{height:83%;width:19%}.b3{height:64%;width:17%}.b4{height:100%;width:20%;clip-path:polygon(0 10%,50% 0,100% 10%,100% 100%,0 100%)}.b5{height:56%;width:17%}.road{position:absolute;bottom:-12px;left:-5%;width:112%;height:24px;background:#102a42;border-top:1px solid var(--cyan);transform:skewY(-8deg)}.road:after{content:"";display:block;border-top:1px dashed rgba(86,185,255,.8);margin-top:10px}.visual-bottom{position:absolute;right:7%;bottom:5%;font-size:8px;letter-spacing:1.5px;color:#a8c3d9}.pulse{display:inline-block;margin-right:8px}.hero-foot{position:absolute;bottom:22px;left:6.5%;right:6.5%;display:flex;align-items:center;gap:14px;font-size:8px;letter-spacing:1.6px;color:#7891aa}.foot-line{height:1px;width:45px;background:var(--blue)}
+.section{padding-left:9%;padding-right:9%}.about{padding-top:112px;padding-bottom:120px}.about-head{display:grid;grid-template-columns:1fr 1fr;gap:8%;margin-top:25px}.about h2,.community h2{font-size:clamp(38px,4.4vw,59px);line-height:1.08;margin:0}.about-text{padding-top:4px;color:var(--muted);font-size:12px;line-height:1.9}.about-text .lead{font-size:16px;color:#dceaf8;line-height:1.65}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:60px}.info-card{min-height:215px;padding:24px;background:linear-gradient(145deg,rgba(16,43,68,.92),rgba(8,25,44,.85));border:1px solid rgba(86,185,255,.16);transition:.25s}.info-card:hover{transform:translateY(-5px);border-color:rgba(88,240,228,.5)}.card-no{font-size:8px;letter-spacing:2px;color:var(--cyan)}.card-icon{font-size:28px;color:var(--blue);margin:22px 0 12px}.info-card h3{font:600 16px var(--display);margin:0 0 10px}.info-card p{font-size:11px;line-height:1.8;color:var(--muted);margin:0}
+.join{padding-top:25px;padding-bottom:115px}.join-panel{min-height:420px;display:grid;grid-template-columns:1.1fr .9fr;background:linear-gradient(120deg,#102c49,#0a1c32);border:1px solid rgba(86,185,255,.25);overflow:hidden}.join-content{padding:52px 8%}.join-content h2{font:700 clamp(38px,4.2vw,55px)/1.08 var(--display);letter-spacing:-2px;margin:24px 0 16px}.join-content>p{max-width:410px;color:var(--muted);font-size:12px;line-height:1.8}.ip-box{display:flex;align-items:center;justify-content:space-between;max-width:340px;padding:13px 15px;margin:23px 0 5px;border:1px solid rgba(88,240,228,.32);background:rgba(4,16,30,.55)}.ip-box div{display:flex;flex-direction:column;gap:6px}.ip-box small{font-size:8px;letter-spacing:1.5px;color:var(--muted)}.ip-box strong{font:600 14px var(--display);color:var(--cyan)}.ip-box button{border:0;background:none;color:var(--blue);font-size:23px;cursor:pointer}.copy-status{display:block;font-size:9px;color:#91a9bf;margin-bottom:19px}.join-art{position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle,rgba(86,185,255,.13),transparent 62%)}.ring{position:absolute;border:1px solid rgba(88,240,228,.22);border-radius:50%;transform:rotate(-25deg)}.ring-a{width:360px;height:150px}.ring-b{width:430px;height:220px;transform:rotate(40deg);border-color:rgba(86,185,255,.2)}.big-p{width:135px;height:135px;display:grid;place-items:center;border:1px solid var(--blue);font:700 53px var(--display);color:var(--blue);transform:rotate(-8deg);box-shadow:0 0 45px rgba(86,185,255,.15),inset 0 0 30px rgba(86,185,255,.1)}.big-p span{position:absolute;right:19px;top:17px;color:var(--cyan);font-size:16px}.join-art small{position:absolute;right:9%;bottom:12%;font:700 9px/1.6 var(--display);letter-spacing:2px;color:var(--cyan)}
+.community{padding-bottom:120px}.community-heading{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:37px}.community h2{margin-top:21px}.community-heading>p{max-width:310px;color:var(--muted);font-size:12px;line-height:1.8;margin:0 0 4px}.discord{display:grid;grid-template-columns:.75fr 1.25fr;border:1px solid rgba(86,185,255,.23);background:#0a1b30}.discord-copy{padding:34px}.discord-mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--cyan);color:var(--cyan);font-size:22px;margin-bottom:23px}.discord-copy h3{font:600 19px var(--display)}.discord-copy p{font-size:11px;line-height:1.8;color:var(--muted)}.discord-copy>a{display:inline-block;color:var(--blue);font-size:11px;font-weight:700;margin-top:10px}.discord-frame{padding:17px;background:#0d2540}.discord-frame iframe{display:block;border:0;border-radius:4px}.discord-frame p{font-size:9px;color:#819bb3;line-height:1.6;margin:9px 0 0}
+.footer{padding:33px 6.5% 19px;border-top:1px solid rgba(255,255,255,.08);background:#050e1a}.footer-top{display:flex;align-items:center;gap:25px;padding-bottom:30px}.footer-top>p{font-size:10px;color:var(--muted);margin:0}.footer-top>a:not(.brand){font-size:10px;color:#a9bfd3}.footer-top>a:nth-last-child(2){margin-left:auto}.footer-top>a:hover,.footer-bottom a:hover{color:var(--blue)}.footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:16px;display:flex;justify-content:space-between;gap:14px;font-size:8px;letter-spacing:1.3px;color:#7189a1}.footer-bottom a{color:var(--blue)}
+@media(max-width:900px){.header{padding:0 5%}.nav{gap:15px}.hero{padding-left:5%;padding-right:5%}.hero-copy{width:62%}.hero-visual{right:-13%;width:56%;opacity:.75}.section{padding-left:6%;padding-right:6%}}
+@media(max-width:700px){.header{height:72px}.menu-toggle{display:block;z-index:22}.nav{display:none;position:absolute;top:71px;left:0;right:0;padding:15px 6% 24px;background:#08182b;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}.nav.open{display:flex}.nav>a{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.06)}.nav .nav-button{margin-top:12px;padding:13px;text-align:center}.hero{min-height:755px;padding-top:82px;align-items:flex-start}.hero-copy{width:100%}h1{font-size:clamp(52px,13vw,72px)}.hero-copy>p{font-size:13px;max-width:430px}.hero-visual{top:48%;right:-13%;width:105%;height:42%;opacity:.5}.quick-facts{gap:18px;margin-top:37px}.quick-facts strong{font-size:12px}.quick-facts small{font-size:7px}.hero-foot{left:5%;right:5%}.about{padding-top:78px;padding-bottom:80px}.about-head{grid-template-columns:1fr;gap:20px}.about h2,.community h2{font-size:42px}.cards{grid-template-columns:1fr;margin-top:34px}.info-card{min-height:180px}.join{padding-bottom:80px}.join-panel{grid-template-columns:1fr}.join-content{padding:37px 7%}.join-art{min-height:220px}.big-p{width:100px;height:100px;font-size:40px}.community{padding-bottom:80px}.community-heading{display:block}.community-heading>p{margin-top:20px}.discord{grid-template-columns:1fr}.discord-copy{padding:25px}.discord-frame{padding:12px}.discord-frame iframe{height:350px}.footer-top{align-items:flex-start;flex-direction:column;gap:15px}.footer-top>a:nth-last-child(2){margin-left:0}.footer-bottom{flex-wrap:wrap;line-height:1.6}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+</style>
 <body>
-<div class="noise"></div>
-<header class="fixed z-50 top-0 left-0 right-0 border-b border-white/10 bg-black/85 backdrop-blur-xl">
- <div class="mx-auto max-w-7xl h-[72px] px-5 md:px-8 flex items-center justify-between">
-  <button data-page="accueil" class="flex items-center gap-3 text-left">
-   <span class="w-9 h-9 bg-[#ed1c24] grid place-items-center display text-2xl">P</span>
-   <span><span class="display text-2xl leading-none">POLUX<span class="text-[#ed1c24]">.</span></span><span class="block mono text-[8px] tracking-[.22em] text-white/45 mt-1">VILLE & RÉSEAU</span></span>
-  </button>
-  <nav class="desktop-nav flex items-center gap-7">
-   <button class="navlink active" data-page="accueil">Accueil</button><button class="navlink" data-page="ville">La ville</button><button class="navlink" data-page="reseau">Réseau ferré</button><button class="navlink" data-page="actualites">Actualités</button><button class="navlink" data-page="communaute">Communauté</button>
-  </nav>
-  <div class="flex items-center gap-3"><button data-page="rejoindre" class="btn btn-red !py-3 !px-4">Nous rejoindre <i data-lucide="arrow-up-right" class="w-4 h-4"></i></button><button id="menuToggle" class="md:hidden p-2 border border-white/20" aria-label="Ouvrir le menu"><i data-lucide="menu"></i></button></div>
-  <nav id="mobileMenu" class="mobile-menu md:hidden">
-   <button class="navlink text-left" data-page="accueil">Accueil</button><button class="navlink text-left" data-page="ville">La ville</button><button class="navlink text-left" data-page="reseau">Réseau ferré</button><button class="navlink text-left" data-page="actualites">Actualités</button><button class="navlink text-left" data-page="communaute">Communauté</button><button class="navlink text-left" data-page="rejoindre">Nous rejoindre</button>
-  </nav>
- </div>
-</header>
+  <div class="glow glow-a"></div><div class="glow glow-b"></div>
+  <header class="header">
+    <a class="brand" href="#accueil" aria-label="PoluxSuperShark, accueil">
+      <span class="brand-icon">P<span>✦</span></span>
+      <span class="brand-title">POLUX<span>SUPERSHARK</span><small>VILLE & TRAINS</small></span>
+    </a>
+    <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false"><i></i><i></i><i></i></button>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="active" href="#accueil">Accueil</a>
+      <a href="#univers">Le serveur</a>
+      <a href="https://poluxsupershark.nitro.games:8123" target="_blank" rel="noopener">Dynmap <b>↗</b></a>
+      <a href="https://poluxsupershark.nitro.games:8888" target="_blank" rel="noopener">Transports <b>↗</b></a>
+      <a href="#communaute">Communauté</a>
+      <a class="nav-button" href="#rejoindre">Nous rejoindre <span>↗</span></a>
+    </nav>
+  </header>
 
-<main class="pt-[72px]">
-<section id="accueil" class="section active">
- <div class="hero-photo relative min-h-[690px] md:min-h-[790px] flex items-center overflow-hidden">
-  <div class="absolute inset-0 gridbg opacity-30"></div><div class="relative mx-auto w-full max-w-7xl px-5 md:px-8 py-24">
-   <div class="enter max-w-3xl">
-    <div class="mono text-[10px] tracking-[.28em] text-white/65 flex items-center gap-3 mb-7"><span class="line-dot"></span> RÉSEAU URBAIN POLUX <span class="text-[#ed1c24]">/</span> MINECRAFT 26.3</div>
-    <h1 class="display text-[clamp(5rem,13vw,11.5rem)] leading-[.76]">UNE VILLE.<br><span class="text-[#ed1c24]">MILLE</span><br>DESTINATIONS.</h1>
-    <p class="mt-9 max-w-lg text-sm md:text-base leading-7 text-white/65">Bienvenue à POLUX, une ville à explorer, des quartiers à découvrir et un réseau ferroviaire pour relier chaque destination. Monte à bord.</p>
-    <div class="mt-9 flex flex-wrap gap-3"><button data-page="ville" class="btn btn-red">Explorer la ville <i data-lucide="arrow-up-right" class="w-4 h-4"></i></button><button data-page="reseau" class="btn btn-outline">Voir le réseau <i data-lucide="train-front" class="w-4 h-4"></i></button></div>
-   </div>
-   <div class="absolute bottom-9 right-8 hidden text-right md:block"><div class="mono text-[9px] tracking-[.2em] text-white/40">POLUX CITY</div><div class="display text-5xl">01 — 26.3</div></div>
-  </div>
- </div>
- <div class="bg-[#ed1c24] text-black overflow-hidden py-3"><div class="ticker flex w-max gap-8 display text-2xl"><span>POLUX CENTRAL ✳ PROCHAIN ARRÊT : VOTRE AVENTURE ✳ VILLE & RÉSEAU ✳</span><span>POLUX CENTRAL ✳ PROCHAIN ARRÊT : VOTRE AVENTURE ✳ VILLE & RÉSEAU ✳</span></div></div>
- <div class="mx-auto max-w-7xl px-5 md:px-8 py-20">
-  <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-9"><div><p class="mono text-[10px] tracking-[.25em] text-[#ed1c24] mb-3">DÉCOUVRIR POLUX</p><h2 class="display text-6xl md:text-7xl">LA VILLE EN MOUVEMENT.</h2></div><p class="max-w-sm text-sm leading-6 text-white/50">Un univers urbain construit bloc après bloc. Parcours les rues, prends le train et trouve ton prochain endroit préféré.</p></div>
-  <div class="grid md:grid-cols-2 gap-4">
-   <button data-page="ville" class="city-photo card min-h-[320px] text-left p-7 flex flex-col justify-end"><span class="mono text-[9px] tracking-[.25em]">01 / TERRITOIRE</span><span class="display text-5xl mt-2">LES QUARTIERS</span><span class="text-xs text-white/65 mt-2">Découvrir les lieux de la ville →</span></button>
-   <button data-page="reseau" class="train-photo card min-h-[320px] text-left p-7 flex flex-col justify-end"><span class="mono text-[9px] tracking-[.25em]">02 / MOBILITÉ</span><span class="display text-5xl mt-2">LE RÉSEAU FERRÉ</span><span class="text-xs text-white/65 mt-2">Consulter les lignes et stations →</span></button>
-  </div>
- </div>
-</section>
+  <main>
+    <section class="hero" id="accueil">
+      <div class="hero-grid"></div>
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> MINECRAFT JAVA · VERSION 1.17.1</div>
+        <h1>Bienvenue dans<br>l'univers <em>Polux.</em></h1>
+        <p>Une ville à explorer, des projets à imaginer et une communauté à rencontrer. Rejoins PoluxSuperShark et participe à l'aventure.</p>
+        <div class="actions">
+          <a class="btn btn-main" href="#rejoindre">Rejoindre le serveur <span>→</span></a>
+          <a class="btn btn-outline" href="#univers">Découvrir le serveur <span>↓</span></a>
+        </div>
+        <div class="quick-facts">
+          <div><strong>1.17.1</strong><small>VERSION JAVA</small></div>
+          <div><strong>Greenfield</strong><small>UNIVERS URBAIN</small></div>
+          <div><strong>Communauté</strong><small>JOUE ENSEMBLE</small></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Illustration abstraite d'une ville nocturne">
+        <div class="visual-orb"></div><div class="visual-tag">POLUX / CITY LIFE</div>
+        <div class="skyline">
+          <div class="building b1"></div><div class="building b2"></div><div class="building b3"></div><div class="building b4"></div><div class="building b5"></div>
+          <div class="road"></div>
+        </div>
+        <div class="visual-bottom"><span class="pulse"></span> EXPLORE · CONSTRUIS · PARTAGE</div>
+      </div>
+      <div class="hero-foot"><span>FAIS DÉFILER POUR EXPLORER</span><span class="foot-line"></span><span>POLUXSUPERSHARK</span></div>
+    </section>
 
-<section id="ville" class="section">
- <div class="enter mx-auto max-w-7xl px-5 md:px-8 pt-20 pb-24">
-  <p class="mono text-[10px] tracking-[.25em] text-[#ed1c24] mb-4">01 / TERRITOIRE</p><h1 class="display text-7xl md:text-9xl leading-[.8]">BIENVENUE<br>À <span class="text-[#ed1c24]">POLUX.</span></h1>
-  <p class="mt-8 max-w-2xl text-sm leading-7 text-white/55">Une ville vivante, faite de quartiers distincts, de grandes avenues et de lieux de rencontre. Explore ses rues et découvre les constructions de la communauté.</p>
-  <div class="mt-12 grid md:grid-cols-3 gap-4">
-   <article class="card"><div class="city-photo h-56"></div><div class="p-6"><div class="mono text-[9px] text-[#ed1c24]">SECTEUR 01</div><h2 class="display text-4xl mt-2">CENTRE-VILLE</h2><p class="text-xs text-white/50 mt-3 leading-6">Le cœur de POLUX : grandes places, rues commerçantes et bâtiments emblématiques.</p></div></article>
-   <article class="card"><div class="h-56 bg-gradient-to-br from-[#292929] via-[#171717] to-[#4b1719] grid place-items-center"><i data-lucide="building-2" class="w-16 h-16 text-white/40"></i></div><div class="p-6"><div class="mono text-[9px] text-[#ed1c24]">SECTEUR 02</div><h2 class="display text-4xl mt-2">QUARTIER D'AFFAIRES</h2><p class="text-xs text-white/50 mt-3 leading-6">Tours, bureaux et grands axes composent le paysage moderne de la ville.</p></div></article>
-   <article class="card"><div class="h-56 bg-gradient-to-br from-[#17211d] via-[#1d2924] to-[#111] grid place-items-center"><i data-lucide="trees" class="w-16 h-16 text-white/40"></i></div><div class="p-6"><div class="mono text-[9px] text-[#ed1c24]">SECTEUR 03</div><h2 class="display text-4xl mt-2">ZONE RÉSIDENTIELLE</h2><p class="text-xs text-white/50 mt-3 leading-6">Des rues plus calmes, des habitations et des espaces pour prendre le temps.</p></div></article>
-  </div>
-  <p class="mono text-[9px] text-white/35 mt-5">Visuels d'ambiance temporaires — à remplacer par les captures réelles de la ville.</p>
- </div>
-</section>
+    <section class="about section" id="univers">
+      <div class="kicker">01 — DÉCOUVRIR POLUX</div>
+      <div class="about-head">
+        <h2>Une aventure qui<br>se construit <em>ensemble.</em></h2>
+        <div class="about-text"><p class="lead">Bienvenue sur PoluxSuperShark, un serveur Minecraft en version 1.17.1 qui reprend l'univers de Greenfield.</p><p>Pars à la découverte d'un environnement urbain, explore ses quartiers et retrouve les autres joueurs. Que tu sois là pour visiter, construire ou simplement passer un bon moment, tu as ta place dans la communauté.</p></div>
+      </div>
+      <div class="cards">
+        <article class="info-card"><span class="card-no">01 / EXPLORE</span><div class="card-icon">⌖</div><h3>Explore Greenfield</h3><p>Promène-toi dans un univers urbain inspiré de Greenfield et découvre les détails de la ville.</p></article>
+        <article class="info-card"><span class="card-no">02 / CREATE</span><div class="card-icon">▧</div><h3>Imagine tes projets</h3><p>Découvre les constructions et prends part à la créativité qui fait vivre le serveur.</p></article>
+        <article class="info-card"><span class="card-no">03 / CONNECT</span><div class="card-icon">◎</div><h3>Rencontre la communauté</h3><p>Échange avec les joueurs, partage tes idées et reste au courant des nouveautés.</p></article>
+      </div>
+    </section>
 
-<section id="reseau" class="section">
- <div class="enter mx-auto max-w-7xl px-5 md:px-8 pt-20 pb-24">
-  <p class="mono text-[10px] tracking-[.25em] text-[#ed1c24] mb-4">02 / MOBILITÉ</p><h1 class="display text-7xl md:text-9xl leading-[.8]">LE RÉSEAU<br><span class="text-[#ed1c24]">POLUX.</span></h1>
-  <p class="mt-8 max-w-2xl text-sm leading-7 text-white/55">Le train relie les quartiers et donne son rythme à la ville. Voici l'espace dédié aux lignes, stations et correspondances du réseau.</p>
-  <div class="mt-12 grid lg:grid-cols-[1.1fr_.9fr] gap-5">
-   <div class="card p-6 md:p-8">
-    <div class="flex justify-between items-center border-b border-white/10 pb-5"><div><p class="mono text-[9px] text-white/40">PLAN SCHÉMATIQUE</p><h2 class="display text-4xl">LIGNE ROUGE</h2></div><span class="bg-[#ed1c24] text-white mono text-xs px-3 py-2">L1</span></div>
-    <div class="relative mt-7"><div class="station-line"></div>
-     <div class="station"><div class="display text-2xl">POLUX CENTRAL</div><div class="mono text-[9px] text-white/40 mt-1">GARE PRINCIPALE · CORRESPONDANCE</div></div>
-     <div class="station"><div class="display text-2xl">PLACE DE LA VILLE</div><div class="mono text-[9px] text-white/40 mt-1">CENTRE-VILLE</div></div>
-     <div class="station"><div class="display text-2xl">QUARTIER NORD</div><div class="mono text-[9px] text-white/40 mt-1">ZONE RÉSIDENTIELLE</div></div>
-     <div class="station border-0"><div class="display text-2xl">TERMINUS EST</div><div class="mono text-[9px] text-white/40 mt-1">TERMINUS</div></div>
-    </div>
-    <p class="mono text-[9px] text-white/30 mt-5">EXEMPLE DE PLAN — stations et tracé à confirmer selon la construction en jeu.</p>
-   </div>
-   <div class="flex flex-col gap-4">
-    <div class="train-photo card min-h-[240px] p-7 flex flex-col justify-end"><span class="mono text-[9px] tracking-[.2em]">TRANSPORT URBAIN</span><h3 class="display text-5xl">MONTE À BORD.</h3></div>
-    <div class="card p-7"><div class="flex items-center gap-3 text-[#ed1c24]"><i data-lucide="info"></i><span class="mono text-[9px] tracking-[.2em]">INFO VOYAGEURS</span></div><p class="text-sm text-white/60 leading-6 mt-4">Les informations de circulation, les horaires et les futures extensions seront publiés ici au fur et à mesure du développement du réseau.</p></div>
-   </div>
-  </div>
- </div>
-</section>
+    <section class="join section" id="rejoindre">
+      <div class="join-panel">
+        <div class="join-content">
+          <div class="kicker">02 — REJOINDRE L'AVENTURE</div>
+          <h2>On se retrouve<br><em>en jeu ?</em></h2>
+          <p>Prépare Minecraft Java Edition en version 1.17.1, copie l'adresse du serveur et viens découvrir PoluxSuperShark.</p>
+          <div class="ip-box"><div><small>ADRESSE DU SERVEUR</small><strong id="server-ip">poluxsupershark.nitro.games</strong></div><button id="copy-ip" aria-label="Copier l'adresse IP">⧉</button></div>
+          <span class="copy-status" id="copy-status" aria-live="polite">Clique sur l'icône pour copier l'adresse.</span>
+          <a class="btn btn-main" href="https://discord.gg/YH9uHXDVHM" target="_blank" rel="noopener">Rejoindre le Discord <span>↗</span></a>
+        </div>
+        <div class="join-art"><div class="ring ring-a"></div><div class="ring ring-b"></div><div class="big-p">P<span>✦</span></div><small>YOUR NEXT<br>BLOCK STARTS HERE.</small></div>
+      </div>
+    </section>
 
-<section id="actualites" class="section">
- <div class="enter mx-auto max-w-7xl px-5 md:px-8 pt-20 pb-24">
-  <p class="mono text-[10px] tracking-[.25em] text-[#ed1c24] mb-4">03 / JOURNAL DE BORD</p><h1 class="display text-7xl md:text-9xl leading-[.8]">ACTUALITÉS<br><span class="text-[#ed1c24]">POLUX.</span></h1>
-  <p class="mt-8 max-w-xl text-sm leading-7 text-white/55">Les annonces, les chantiers et les nouveautés de la ville seront regroupés ici.</p>
-  <div class="mt-12 grid md:grid-cols-2 gap-4">
-   <article class="card p-7"><div class="flex justify-between mono text-[9px] text-white/35"><span>INFO RÉSEAU</span><span>À VENIR</span></div><div class="red-rule mt-8"></div><h2 class="display text-4xl mt-5">PROCHAINE EXTENSION</h2><p class="text-sm text-white/50 mt-3 leading-6">Les annonces des prochaines lignes et nouvelles stations seront affichées dans cette rubrique.</p></article>
-   <article class="card p-7"><div class="flex justify-between mono text-[9px] text-white/35"><span>VIE DE LA VILLE</span><span>À VENIR</span></div><div class="red-rule mt-8"></div><h2 class="display text-4xl mt-5">NOUVEAUX QUARTIERS</h2><p class="text-sm text-white/50 mt-3 leading-6">Retrouve ici les mises à jour des constructions et les projets de la communauté.</p></article>
-  </div>
- </div>
-</section>
+    <section class="community section" id="communaute">
+      <div class="community-heading"><div><div class="kicker">03 — LA COMMUNAUTÉ</div><h2>Le serveur continue<br><em>sur Discord.</em></h2></div><p>Retrouve les annonces, les échanges et les joueurs de PoluxSuperShark. Le Discord est le meilleur endroit pour rester connecté à la communauté.</p></div>
+      <div class="discord">
+        <div class="discord-copy"><div class="discord-mark">◈</div><h3>Rejoins la conversation.</h3><p>Une question, une suggestion ou envie de rencontrer les autres joueurs ? Passe nous voir sur Discord.</p><a href="https://discord.gg/YH9uHXDVHM" target="_blank" rel="noopener">Ouvrir le Discord ↗</a></div>
+        <div class="discord-frame"><iframe title="Widget Discord PoluxSuperShark" src="https://discord.com/widget?id=1554575243379613916&theme=dark" width="100%" height="350" allowtransparency="true" frameborder="0" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe></div>
+      </div>
+    </section>
+  </main>
 
-<section id="communaute" class="section">
- <div class="enter mx-auto max-w-7xl px-5 md:px-8 pt-20 pb-24">
-  <p class="mono text-[10px] tracking-[.25em] text-[#ed1c24] mb-4">04 / COMMUNAUTÉ</p><h1 class="display text-7xl md:text-9xl leading-[.8]">LA VILLE<br>C'EST <span class="text-[#ed1c24]">VOUS.</span></h1>
-  <div class="mt-10 max-w-3xl card p-8 md:p-12"><i data-lucide="messages-square" class="w-10 h-10 text-[#ed1c24]"></i><h2 class="display text-5xl mt-7">REJOINS LE DISCORD.</h2><p class="mt-4 max-w-xl text-sm leading-7 text-white/55">Échange avec les autres joueurs, suis les annonces du serveur et participe aux projets de la ville et du réseau ferroviaire.</p><a id="discordLink" href="https://discord.com/" target="_blank" rel="noopener noreferrer" class="btn btn-red mt-8">Accéder au Discord <i data-lucide="external-link" class="w-4 h-4"></i></a><p class="mono text-[9px] text-white/30 mt-4">Lien d'invitation à personnaliser avant publication.</p></div>
- </div>
-</section>
+  <footer class="footer">
+    <div class="footer-top"><a class="brand" href="#accueil"><span class="brand-icon">P<span>✦</span></span><span class="brand-title">POLUX<span>SUPERSHARK</span><small>MINECRAFT COMMUNITY</small></span></a><p>Une aventure Minecraft à partager.</p><a href="https://example.com/dynmap" target="_blank" rel="noopener">Dynmap ↗</a><a href="https://example.com/transports" target="_blank" rel="noopener">Transports ↗</a></div>
+    <div class="footer-bottom"><span>© <span id="year"></span> POLUXSUPERSHARK</span><span>SERVEUR NON AFFILIÉ À MOJANG OU MICROSOFT.</span><a href="#accueil">RETOUR EN HAUT ↑</a></div>
+  </footer>
+  <script>
+  console.log("Page chargée avec succès pour l'utilisateur.");
+  console.log("Reiko est la meilleure de toutes les femmes. Elle protège le royaume et est protégée !")
+	const toggle = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('.nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => {
+      const opened = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(opened));
+      toggle.setAttribute('aria-label', opened ? 'Fermer le menu' : 'Ouvrir le menu');
+    });
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }));
+  }
+  const copy = document.querySelector('#copy-ip');
+  if (copy) copy.addEventListener('click', async () => {
+    const ip = document.querySelector('#server-ip').textContent.trim();
+    const status = document.querySelector('#copy-status');
+    try {
+      await navigator.clipboard.writeText(ip);
+      status.textContent = 'Adresse copiée dans le presse-papiers.';
+    } catch {
+      status.textContent = `Copie manuelle : ${ip}`;
+    }
+  });
+  const year = document.querySelector('#year');
+  if (year) year.textContent = new Date().getFullYear();
 
-<section id="rejoindre" class="section">
- <div class="enter mx-auto max-w-7xl px-5 md:px-8 pt-20 pb-24">
-  <p class="mono text-[10px] tracking-[.25em] text-[#ed1c24] mb-4">05 / ACCÈS AU SERVEUR</p><h1 class="display text-7xl md:text-9xl leading-[.8]">PROCHAIN<br><span class="text-[#ed1c24]">ARRÊT :</span><br>POLUX.</h1>
-  <div class="mt-12 max-w-2xl bg-[#f1eee8] text-black p-7 md:p-10">
-   <p class="mono text-[9px] tracking-[.2em] text-black/45">ADRESSE DU SERVEUR</p><div class="display text-3xl md:text-5xl break-all mt-3">poluxsupershark.nitro.games</div>
-   <div class="mt-7 flex flex-wrap items-center gap-3"><button id="copyIp" class="btn btn-red">Copier l'adresse <i data-lucide="copy" class="w-4 h-4"></i></button><span id="copyMsg" class="mono text-[10px] text-[#ed1c24]" aria-live="polite"></span></div>
-   <div class="border-t border-black/15 mt-8 pt-6 grid sm:grid-cols-2 gap-5"><div><p class="mono text-[9px] text-black/40">VERSION</p><p class="display text-3xl mt-1">26.3</p></div><div><p class="mono text-[9px] text-black/40">ÉDITION</p><p class="display text-3xl mt-1">JAVA / À CONFIRMER</p></div></div>
-  </div>
-  <p class="mt-6 max-w-xl text-xs leading-6 text-white/40">Dans Minecraft, ouvre le menu Multijoueur, ajoute un serveur, saisis l'adresse ci-dessus et connecte-toi. Vérifie que ta version du jeu est compatible avec le serveur.</p>
- </div>
-</section>
-</main>
-
-<footer class="border-t border-white/10">
- <div class="mx-auto max-w-7xl px-5 md:px-8 py-8 flex flex-col md:flex-row gap-5 md:items-center md:justify-between">
-  <div><div class="display text-3xl">POLUX<span class="text-[#ed1c24]">.</span></div><div class="mono text-[8px] tracking-[.2em] text-white/35 mt-1">VILLE & RÉSEAU · MINECRAFT 26.3</div></div>
-  <div class="flex flex-wrap gap-5"><button class="navlink" data-page="ville">La ville</button><button class="navlink" data-page="reseau">Le réseau</button><button class="navlink" data-page="actualites">Actualités</button><button class="navlink" data-page="communaute">Discord</button></div>
-  <div class="mono text-[9px] text-white/30">© <span id="year"></span> POLUX — NON AFFILIÉ À MOJANG.</div>
- </div>
-</footer>
-<script>
-const pages=['accueil','ville','reseau','actualites','communaute','rejoindre'];
-function showPage(name,scroll=true){
- if(!pages.includes(name))name='accueil';
- document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===name));
- document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
- document.getElementById('mobileMenu').classList.remove('open');
- if(scroll)window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
- history.replaceState(null,'','#'+name);
- if(window.lucide)lucide.createIcons();
-}
-document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-document.getElementById('menuToggle').addEventListener('click',()=>document.getElementById('mobileMenu').classList.toggle('open'));
-window.addEventListener('hashchange',()=>showPage(location.hash.slice(1),false));
-document.getElementById('year').textContent=new Date().getFullYear();
-if(location.hash)showPage(location.hash.slice(1),false);
-document.getElementById('copyIp').addEventListener('click',async()=>{
- const ip='poluxsupershark.nitro.games';let ok=false;
- try{await navigator.clipboard.writeText(ip);ok=true}catch(e){const t=document.createElement('textarea');t.value=ip;document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}
- document.getElementById('copyMsg').textContent=ok?'ADRESSE COPIÉE':'COPIE IMPOSSIBLE';
-});
-if(window.lucide)lucide.createIcons();
-if(window.Lenis){const lenis=new Lenis({lerp:.09,smoothWheel:true});function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf)}
-if(window.gsap){gsap.from('header',{y:-25,opacity:0,duration:.8,ease:'power3.out'});gsap.from('.hero-photo h1',{y:45,opacity:0,duration:1.1,delay:.15,ease:'power4.out'});gsap.from('.hero-photo p,.hero-photo .btn',{y:20,opacity:0,duration:.7,delay:.45,stagger:.1,ease:'power3.out'})}
 </script>
 </body>
 </html>
